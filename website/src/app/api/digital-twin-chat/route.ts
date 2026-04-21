@@ -31,18 +31,22 @@ Use only the facts provided above and the user conversation.
 `;
 
 function readRootEnvApiKey() {
-  const rootEnvPath = join(process.cwd(), "..", ".env");
-  const envText = readFileSync(rootEnvPath, "utf-8");
-  const keyLine = envText
-    .split("\n")
-    .map((line) => line.trim())
-    .find((line) => line.startsWith("OPENROUTER_API_KEY="));
+  try {
+    const rootEnvPath = join(process.cwd(), "..", ".env");
+    const envText = readFileSync(rootEnvPath, "utf-8");
+    const keyLine = envText
+      .split("\n")
+      .map((line) => line.trim())
+      .find((line) => line.startsWith("OPENROUTER_API_KEY="));
 
-  if (!keyLine) {
+    if (!keyLine) {
+      return undefined;
+    }
+
+    return keyLine.replace("OPENROUTER_API_KEY=", "").replace(/^['"]|['"]$/g, "").trim();
+  } catch {
     return undefined;
   }
-
-  return keyLine.replace("OPENROUTER_API_KEY=", "").replace(/^['"]|['"]$/g, "").trim();
 }
 
 function getOpenRouterApiKey() {
